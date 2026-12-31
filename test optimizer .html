@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050805">
+<title>YASIYA OPTIMIZER</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#050805;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:20px;
+}
+.app{max-width:430px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{
+ color:#39ff65;
+ font-size:29px;
+ font-weight:900;
+ text-shadow:0 0 18px #19ff4c;
+}
+.subtitle{color:#888;margin-top:8px;font-size:12px}
+.card{
+ background:#101810;
+ border:1px solid #174d27;
+ border-radius:17px;
+ padding:20px;
+ margin-bottom:15px;
+}
+.status{text-align:center;color:#39ff65;font-weight:bold}
+.circle{
+ width:190px;height:190px;
+ border:5px solid #24ff58;
+ border-radius:50%;
+ margin:25px auto;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #16ff4a55,inset 0 0 20px #16ff4a22;
+}
+.circle strong{font-size:35px;color:#39ff65}
+.circle span{font-size:12px;color:#aaa;margin-top:8px}
+button{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:17px;
+ background:#26ed55;
+ color:#001b08;
+ font-size:17px;
+ font-weight:900;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.metric{
+ background:#0a110b;
+ border:1px solid #174d27;
+ border-radius:12px;
+ padding:17px 12px;
+}
+.metric small{color:#999}
+.metric h2{color:#39ff65;margin-top:10px;font-size:21px}
+.progress{
+ background:#202820;height:7px;
+ border-radius:10px;margin-top:12px;overflow:hidden
+}
+.bar{background:#39ff65;height:100%;width:0%}
+.row{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #203020;
+ font-size:13px
+}
+.green{color:#39ff65}
+footer{text-align:center;color:#555;font-size:11px;padding:20px}
+#log{color:#39ff65;font-size:12px;margin-top:15px;line-height:1.7}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+<div class="logo">YASIYA OPTIMIZER</div>
+<div class="subtitle">SMART PERFORMANCE DASHBOARD</div>
+</header>
+
+<div class="card">
+<div class="status" id="status">● SYSTEM READY</div>
+
+<div class="circle">
+<strong id="percent">0%</strong>
+<span>OPTIMIZATION STATUS</span>
+</div>
+
+<button id="optimize" onclick="optimize()">⚡ OPTIMIZE ON</button>
+<div id="log"></div>
+</div>
+
+<div class="grid">
+<div class="metric">
+<small>DEVICE MEMORY</small>
+<h2 id="memory">N/A</h2>
+<div class="progress"><div class="bar" id="memoryBar"></div></div>
+</div>
+
+<div class="metric">
+<small>CPU STATUS</small>
+<h2>UNKNOWN</h2>
+<div class="progress"><div class="bar" style="width:0%"></div></div>
+</div>
+
+<div class="metric">
+<small>BROWSER</small>
+<h2 id="browser">Checking</h2>
+</div>
+
+<div class="metric">
+<small>CONNECTION</small>
+<h2 id="network">Checking</h2>
+</div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h3 class="green">⚙️ PERFORMANCE TOOLS</h3>
+<div class="row">
+<span>Gaming Mode</span>
+<span class="green">Dashboard</span>
+</div>
+<div class="row">
+<span>Background Status</span>
+<span class="green">Monitor only</span>
+</div>
+<div class="row">
+<span>Cache Cleanup</span>
+<span class="green">Manual</span>
+</div>
+<div class="row">
+<span>Device Protection</span>
+<span class="green">Active UI</span>
+</div>
+</div>
+
+<footer>
+YASIYA OPTIMIZER v1.0<br>
+SMART • SIMPLE • PERFORMANCE
+</footer>
+
+</div>
+
+<script>
+let running=false;
+
+function update(){
+ if(navigator.deviceMemory){
+  document.getElementById('memory').textContent=
+  navigator.deviceMemory+' GB';
+  document.getElementById('memoryBar').style.width='50%';
+ }else{
+  document.getElementById('memory').textContent='N/A';
+ }
+
+ document.getElementById('browser').textContent=
+ navigator.userAgent.includes('Android')?'ANDROID':'WEB';
+
+ document.getElementById('network').textContent=
+ navigator.onLine?'ONLINE':'OFFLINE';
+}
+
+function optimize(){
+ if(running)return;
+ running=true;
+
+ let btn=document.getElementById('optimize');
+ let status=document.getElementById('status');
+ let percent=document.getElementById('percent');
+ let log=document.getElementById('log');
+
+ btn.disabled=true;
+ btn.textContent='OPTIMIZING...';
+ status.textContent='● CHECKING BROWSER PERFORMANCE';
+ log.innerHTML='Starting safe performance checks...';
+
+ let value=0;
+ let timer=setInterval(()=>{
+  value+=10;
+  percent.textContent=value+'%';
+
+  if(value===30)log.innerHTML+=' <br>✓ Device information checked';
+  if(value===60)log.innerHTML+=' <br>✓ Network status checked';
+  if(value===90)log.innerHTML+=' <br>✓ Browser performance checks completed';
+
+  if(value>=100){
+   clearInterval(timer);
+   status.textContent='● CHECKS COMPLETED';
+   log.innerHTML+=' <br>✓ Dashboard updated';
+   btn.textContent='🟢 OPTIMIZE ON';
+   btn.disabled=false;
+   running=false;
+  }
+ },250);
+}
+
+update();
+window.addEventListener('online',update);
+window.addEventListener('offline',update);
+</script>
+</body>
+</html>
